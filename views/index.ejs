@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+
+    <% if (user) { %>
+        <div style="text-align: right; background-color: #f0f0f0; padding: 10px;">
+            <p>Logado como: <strong><%= user.username %></strong> (<%= user.role %>)</p>
+            <a href="/logout" style="color: red;">Sair</a>
+        </div>
+        <hr>
+
+        <h1>Olá, <%= user.username %></h1>
+        <button>Esse botão vai disparar uma API</button>
+        
+        <% if (user.role === 'admin') { %>
+            <div style="background-color: #ffebee; padding: 10px; border: 1px solid red; margin-top: 10px;">
+                <h3>Área Restrita</h3>
+                <p>Você tem privilégios de administrador.</p>
+                <a href="/admin/users">
+                    <button>Gerenciar Usuários</button>
+                </a>
+            </div>
+        <% } %>
+
+    <% } else { %>
+        <h2>Você não está autenticado</h2>
+        <a href="/login">Ir para Login</a> 
+        <br>
+        <a href="/register.html">Criar Conta (Simulação via Postman por enquanto)</a>
+
+    <% } %>
+
+</body>
+</html>
